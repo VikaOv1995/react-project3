@@ -1,23 +1,19 @@
-import logo from './logo.svg';
-import './App.css';
-
+import React, { useState } from "react";
+import Button from "./Components/Button";
+import "./App.css";
 function App() {
+  const [clickCount, setClickCount] = useState(0);
+  const handleButtonClick = () => {
+    setClickCount(clickCount + 1);
+  };
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div
+      className="app-container"
+      style={{
+        backgroundColor: clickCount % 2 === 0 ? "#f4f4f4" : "#ffebcd",
+      }}
+    >
+      <Button onClick={handleButtonClick} />
     </div>
   );
 }
